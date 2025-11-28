@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aviator ULTRA PRO+ (Ta’limiy)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="dark">
+    <!-- Top controls -->
+    <header class="topbar">
+      <div class="logo">Aviator <small>ULTRA PRO+</small></div>
+      <div class="top-actions">
+        <button id="themeBtn" class="btn small">Tema</button>
+        <button id="perfBtn" class="btn small">Perf</button>
+        <button id="adminBtn" class="btn small">Admin</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="left-panel">
+        <div class="balance-card">
+          <div>Balans</div>
+          <div class="big" id="balance">1000</div>
+        </div>
+
+        <div class="controls-card">
+          <label>Bet</label>
+          <input id="bet" type="number" min="1" value="50">
+
+          <label>Auto Bet</label>
+          <div class="row">
+            <input id="autoBetToggle" type="checkbox">
+            <input id="autoBetAmount" type="number" min="1" value="50">
+          </div>
+
+          <label>Auto Cashout (x)</label>
+          <div class="row">
+            <input id="autoCashToggle" type="checkbox">
+            <input id="autoCashVal" type="number" step="0.01" value="1.50" min="1.01">
+          </div>
+
+          <div class="row gap">
+            <button id="startBtn" class="btn primary">Start</button>
+            <button id="cashBtn" class="btn warn" disabled>Cashout</button>
+          </div>
+
+          <div class="row gap">
+            <button id="replayBtn" class="btn">Replay</button>
+            <button id="saveThemeBtn" class="btn">Save Theme</button>
+          </div>
+
+          <div class="msg" id="msg"></div>
+        </div>
+
+        <div class="theme-editor card">
+          <h4>Theme Editor</h4>
+          <label>BG</label><input id="themeBg" type="color" value="#0d1117">
+          <label>Accent</label><input id="themeAccent" type="color" value="#22c55e">
+          <label>Trail</label><input id="themeTrail" type="color" value="#ff8c00">
+        </div>
+
+        <div class="stats card">
+          <h4>Stats</h4>
+          <div class="stat-row"><span>Rounds</span><strong id="statRounds">0</strong></div>
+          <div class="stat-row"><span>Wins</span><strong id="statWins">0</strong></div>
+          <div class="stat-row"><span>Win rate</span><strong id="statWinRate">0%</strong></div>
+          <div class="stat-row"><span>Avg mult</span><strong id="statAvg">0.00x</strong></div>
+        </div>
+      </aside>
+
+      <section class="center-panel">
+        <div class="graph-wrap">
+          <canvas id="graph"></canvas>
+          <canvas id="trail" class="overlay"></canvas>
+          <div id="planeWrap"><img id="plane" src="https://i.pinimg.com/736x/5d/eb/10/5deb10028d619a9ea114d959c78a3237.jpg" alt="plane"></div>
+        </div>
+
+        <div class="mult-row">
+          <div id="multiplier" class="mult">1.00x</div>
+          <div class="round-controls">
+            <label>Performance</label>
+            <select id="perfMode">
+              <option value="auto">Auto</option>
+              <option value="high">High (60fps)</option>
+              <option value="low">Low (30fps)</option>
+            </select>
+            <label>Theme Preset</label>
+            <select id="themePreset">
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+              <option value="red">Red Neon</option>
+              <option value="blue">Blue Cyber</option>
+              <option value="gold">Gold Royal</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-bottom">
+          <div class="players-card card">
+            <h4>Online Players (sim)</h4>
+            <div id="players" class="players"></div>
+          </div>
+
+          <div class="leaderboard card">
+            <h4>Leaderboard</h4>
+            <div id="leaderboard" class="lb"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="panel card">
+          <h4>Replay</h4>
+          <div>Last Round: <span id="lastRoundMult">—</span></div>
+          <div class="row gap">
+            <button id="replayOpenBtn" class="btn">Open Replay</button>
+            <button id="replayPlayBtn" class="btn" disabled>Play</button>
+          </div>
+        </div>
+
+        <div class="panel card">
+          <h4>Admin (local)</h4>
+          <label>Secret</label>
+          <input id="adminKey" type="password">
+          <div class="row gap">
+            <button id="adminApplyBtn" class="btn">Apply</button>
+            <button id="forceCrashBtn" class="btn" disabled>Force Crash</button>
+          </div>
+          <div class="small muted">Admin works locally only.</div>
+        </div>
+
+        <div class="panel card">
+          <h4>Controls</h4>
+          <div class="row gap">
+            <button id="clearStorageBtn" class="btn">Clear Storage</button>
+            <button id="exportStatsBtn" class="btn">Export Stats</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Sounds -->
+  <audio id="s_start" src="https://assets.mixkit.co/sfx/preview/mixkit-fast-rocket-whoosh-1714.mp3"></audio>
+  <audio id="s_cash" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+  <audio id="s_crash" src="https://assets.mixkit.co/sfx/preview/mixkit-glass-break-822.mp3"></audio>
+  <audio id="s_bg" src="https://assets.mixkit.co/sfx/preview/mixkit-ambient-jet-engine-1423.mp3" loop></audio>
+  <audio id="s_click" src="https://assets.mixkit.co/sfx/preview/mixkit-quick-click-2543.mp3"></audio>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
